@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding Program — Learning &amp; Development Consultant · Meridian Marine Insurance</title>
+<style>
+  :root {
+    /* palette — institutional navy, slate, one marine accent */
+    --ink:        #0d1b2a;
+    --ink-2:      #1c2f44;
+    --slate:      #4a5a6b;
+    --slate-soft: #6b7a89;
+    --rule:       #d5dbe1;
+    --rule-soft:  #e7ebef;
+    --paper:      #ffffff;
+    --paper-warm: #f6f7f8;
+    --marine:     #0b6a76;
+    --marine-dim: #e2eff0;
+    --sand:       #a87a3c;
+
+    /* type */
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --body: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    /* scale */
+    --t-xs: 0.75rem;
+    --t-sm: 0.8125rem;
+    --t-body: 1rem;
+    --t-lead: 1.125rem;
+    --t-h3: 1.25rem;
+    --t-h2: 1.75rem;
+    --t-h1: clamp(2rem, 4vw, 3rem);
+
+    /* spacing — 4px base */
+    --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem;
+    --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem;
+
+    --measure: 68ch;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--t-body);
+    line-height: 1.6;
+  }
+
+  a { color: var(--marine); text-underline-offset: 2px; }
+  a:focus-visible,
+  summary:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--marine);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ink); color: #fff;
+    padding: var(--s3) var(--s4); z-index: 10;
+  }
+  .skip:focus { left: var(--s4); top: var(--s4); }
+
+  .wrap {
+    width: min(1120px, 100% - var(--s7));
+    margin-inline: auto;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    background: var(--ink);
+    color: #cfd7de;
+    font-size: var(--t-sm);
+    letter-spacing: 0.02em;
+  }
+  .topbar .wrap {
+    display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5);
+    align-items: baseline; justify-content: space-between;
+    padding-block: var(--s3);
+  }
+  .topbar strong { color: #fff; font-weight: 600; }
+
+  /* ---------- cover ---------- */
+  .cover {
+    background: var(--ink);
+    color: #eef2f5;
+    padding-block: var(--s8) var(--s7);
+    border-bottom: 4px solid var(--marine);
+  }
+  .cover .eyebrow {
+    font-size: var(--t-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8fb9bf;
+    font-weight: 600;
+    margin: 0 0 var(--s4);
+  }
+  .cover h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: var(--t-h1);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--s4);
+    max-width: 22ch;
+  }
+  .cover .standfirst {
+    font-size: var(--t-lead);
+    line-height: 1.55;
+    color: #c3ced8;
+    max-width: var(--measure);
+    margin: 0 0 var(--s6);
+  }
+  .cover dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--s5) var(--s6);
+    margin: 0;
+    padding-top: var(--s5);
+    border-top: 1px solid #2c3f55;
+  }
+  .cover dt {
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8fb9bf;
+    margin-bottom: var(--s1);
+  }
+  .cover dd { margin: 0; font-size: var(--t-body); color: #fff; }
+  .cover dd .muted { color: #9fb0bf; }
+  .placeholder {
+    color: #f0c88b;
+    border-bottom: 1px dashed currentColor;
+    font-style: normal;
+  }
+
+  /* ---------- sections ---------- */
+  main { padding-block: var(--s8); }
+  section { margin-bottom: var(--s8); scroll-margin-top: var(--s5); }
+  section > .wrap > h2 {
+    font-family: var(--display);
+    font-size: var(--t-h2);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 var(--s2);
+    letter-spacing: -0.005em;
+  }
+  .section-note {
+    font-size: var(--t-sm);
+    color: var(--slate);
+    margin: 0 0 var(--s5);
+    max-width: var(--measure);
+  }
+  h3 {
+    font-size: var(--t-h3);
+    font-weight: 600;
+    line-height: 1.3;
+    margin: var(--s6) 0 var(--s3);
+  }
+  p { max-width: var(--measure); }
+
+  .rule { border: 0; border-top: 1px solid var(--rule); margin: var(--s6) 0; }
+
+  /* ---------- why-this-role ---------- */
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--s5);
+    margin-top: var(--s5);
+  }
+  .knowledge {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: var(--s5);
+  }
+  .knowledge h3 { margin-top: 0; font-size: var(--t-body); letter-spacing: 0.01em; }
+  .knowledge .tag {
+    display: block;
+    font-size: var(--t-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--marine);
+    font-weight: 600;
+    margin-bottom: var(--s2);
+  }
+  .knowledge p { margin: 0; font-size: 0.9375rem; color: var(--slate); }
+  .purpose {
+    border-left: 3px solid var(--marine);
+    padding: var(--s1) 0 var(--s1) var(--s5);
+    margin: var(--s6) 0 0;
+    font-family: var(--display);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  /* ---------- day one ---------- */
+  .dayone {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .dayone > * { padding: var(--s6); }
+  .dayone .sched { border-right: 1px solid var(--rule); }
+  .dayone h3 { margin-top: 0; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--s4);
+    padding: var(--s3) 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .timeline li:first-child { border-top: 0; }
+  .timeline time {
+    font-family: var(--mono);
+    font-size: var(--t-sm);
+    color: var(--marine);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .timeline .what { display: block; }
+  .timeline .who { display: block; font-size: var(--t-sm); color: var(--slate); }
+  .callout {
+    background: var(--marine-dim);
+    padding: var(--s4) var(--s5);
+    margin-top: var(--s5);
+    font-size: 0.9375rem;
+  }
+  .callout strong { display: block; margin-bottom: var(--s1); }
+  .callout p { margin: 0; max-width: none; }
+  @media (max-width: 800px) {
+    .dayone { grid-template-columns: 1fr; }
+    .dayone .sched { border-right: 0; border-bottom: 1px solid var(--rule); }
+  }
+
+  /* ---------- week one ---------- */
+  .week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .week > div { background: var(--paper); padding: var(--s4); }
+  .week h3 {
+    margin: 0 0 var(--s3);
+    font-family: var(--body);
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 600;
+    display: flex; justify-content: space-between; gap: var(--s2);
+  }
+  .week h3 span { color: var(--ink); font-size: var(--t-sm); letter-spacing: 0.02em; text-transform: none; }
+  .week ol { margin: 0; padding-left: var(--s5); font-size: 0.9375rem; }
+  .week li { margin-bottom: var(--s2); }
+  .week li:last-child { margin-bottom: 0; }
+  .week li .when {
+    display: block;
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate-soft);
+  }
+  @media (max-width: 900px) {
+    .week { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .week { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- modules ---------- */
+  .modules { width: 100%; border-collapse: collapse; background: var(--paper); font-size: 0.9375rem; }
+  .modules caption {
+    text-align: left;
+    font-size: var(--t-sm);
+    color: var(--slate);
+    padding-bottom: var(--s3);
+  }
+  .modules th, .modules td {
+    text-align: left;
+    padding: var(--s3) var(--s4);
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+  .modules thead th {
+    background: var(--ink);
+    color: #fff;
+    font-size: var(--t-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-bottom: 0;
+  }
+  .modules tbody tr:nth-child(even) { background: #fafbfb; }
+  .modules .num {
+    font-family: var(--mono);
+    font-size: var(--t-sm);
+    color: var(--marine);
+    white-space: nowrap;
+    width: 3.5rem;
+  }
+  .modules .hrs {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
+    width: 4.5rem;
+  }
+  .modules tfoot td {
+    font-weight: 600;
+    border-top: 2px solid var(--ink);
+    border-bottom: 0;
+    background: var(--paper);
+  }
+  .modules .evidence { color: var(--slate); }
+
+  .module-detail {
+    margin-top: var(--s5);
+    border-top: 1px solid var(--rule);
+  }
+  .module-detail details {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .module-detail summary {
+    cursor: pointer;
+    padding: var(--s4) var(--s5);
+    display: flex; gap: var(--s4); align-items: baseline;
+    font-weight: 600;
+    list-style: none;
+    transition: background 160ms var(--ease);
+  }
+  .module-detail summary::-webkit-details-marker { display: none; }
+  .module-detail summary:hover { background: var(--paper-warm); }
+  .module-detail summary .num {
+    font-family: var(--mono); font-size: var(--t-sm); color: var(--marine); font-weight: 400;
+    min-width: 2rem;
+  }
+  .module-detail summary .hrs {
+    margin-left: auto; font-weight: 400; font-size: var(--t-sm); color: var(--slate);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .module-detail summary .chev { color: var(--slate-soft); font-size: 0.8rem; }
+  .module-detail details[open] summary .chev { transform: rotate(90deg); }
+  .module-detail .body {
+    padding: 0 var(--s5) var(--s5) calc(var(--s5) + 2rem + var(--s4));
+    color: var(--slate);
+  }
+  .module-detail .body p { margin: 0 0 var(--s3); max-width: var(--measure); }
+  .artefact {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    border-left: 2px solid var(--marine);
+    padding-left: var(--s3);
+  }
+  .artefact b { color: var(--marine); font-weight: 600; }
+
+  /* ---------- milestones ---------- */
+  .track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s5);
+    position: relative;
+  }
+  .track::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 1.35rem;
+    height: 1px; background: var(--rule);
+    z-index: 0;
+  }
+  .milestone { position: relative; z-index: 1; }
+  .milestone .marker {
+    display: flex; align-items: center; gap: var(--s3);
+    margin-bottom: var(--s4);
+  }
+  .milestone .dot {
+    width: 1.15rem; height: 1.15rem; border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--marine);
+    flex: none;
+  }
+  .milestone .day {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .milestone .phase {
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: var(--s3);
+  }
+  .milestone .card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: var(--s5);
+    height: calc(100% - 0px);
+    display: flex; flex-direction: column;
+  }
+  .milestone ul { margin: 0 0 var(--s4); padding: 0; list-style: none; }
+  .milestone li {
+    position: relative;
+    padding-left: var(--s5);
+    margin-bottom: var(--s3);
+    font-size: 0.9375rem;
+  }
+  .milestone li::before {
+    content: "✓";
+    position: absolute; left: 0; top: 0;
+    color: var(--marine); font-size: 0.8rem; line-height: 1.7;
+  }
+  .milestone .gate {
+    margin-top: auto;
+    padding-top: var(--s3);
+    border-top: 1px solid var(--rule-soft);
+    font-size: var(--t-sm);
+    color: var(--slate);
+  }
+  .milestone .gate b { color: var(--ink); }
+  @media (max-width: 860px) {
+    .track { grid-template-columns: 1fr; }
+    .track::before { display: none; }
+  }
+
+  /* ---------- gates table ---------- */
+  .table-scroll { overflow-x: auto; }
+  table.data {
+    width: 100%; border-collapse: collapse; background: var(--paper);
+    font-size: 0.9375rem; min-width: 620px;
+  }
+  table.data th, table.data td {
+    text-align: left; padding: var(--s3) var(--s4);
+    border-bottom: 1px solid var(--rule-soft); vertical-align: top;
+  }
+  table.data thead th {
+    background: var(--ink); color: #fff;
+    font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 600; border-bottom: 0;
+  }
+  table.data td:first-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.data--gate td:first-child { white-space: nowrap; }
+  /* prose-heavy table: let both columns wrap so the table fits without
+     horizontal scrolling; long words break rather than force overflow */
+  table.data--prose { min-width: 0; table-layout: fixed; }
+  table.data--prose td { overflow-wrap: anywhere; hyphens: auto; }
+  table.data--prose td:first-child { width: 52%; }
+  @media (max-width: 700px) {
+    table.data--prose, table.data--prose tbody, table.data--prose tr,
+    table.data--prose td { display: block; width: auto; }
+    table.data--prose thead { display: none; }
+    table.data--prose tr { padding: var(--s3) 0; border-bottom: 1px solid var(--rule-soft); }
+    table.data--prose td { border-bottom: 0; padding: var(--s1) var(--s4); }
+    table.data--prose td:first-child { padding-bottom: 0; }
+  }
+
+  .portfolio { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s4); margin-top: var(--s5); }
+  .portfolio div {
+    background: var(--paper); border: 1px solid var(--rule); padding: var(--s4) var(--s5);
+    font-size: 0.9375rem;
+  }
+  .portfolio .n {
+    font-family: var(--mono); font-size: var(--t-xs); color: var(--marine); display: block; margin-bottom: var(--s1);
+  }
+
+  /* ---------- support ---------- */
+  .support { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--s4); }
+  .support article {
+    background: var(--paper); border: 1px solid var(--rule); padding: var(--s5);
+    display: flex; flex-direction: column;
+  }
+  .support h3 { margin: 0 0 var(--s1); font-size: var(--t-body); }
+  .support .role { font-size: var(--t-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--marine); font-weight: 600; margin-bottom: var(--s3); }
+  .support p { margin: 0; font-size: 0.9375rem; color: var(--slate); max-width: none; }
+
+  /* ---------- checklists ---------- */
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s2) var(--s5); margin: 0; padding: 0; list-style: none; }
+  .checks li {
+    background: var(--paper); border: 1px solid var(--rule-soft);
+    padding: var(--s3) var(--s4);
+  }
+  .checks label {
+    display: flex; gap: var(--s3); align-items: flex-start;
+    cursor: pointer; font-size: 0.9375rem;
+  }
+  .checks input { margin-top: 0.25rem; flex: none; width: 1rem; height: 1rem; accent-color: var(--marine); }
+  .checks input:checked + span { color: var(--slate-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+  /* ---------- footnote / scope ---------- */
+  .scope {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--sand);
+    padding: var(--s5);
+    font-size: 0.9375rem;
+    color: var(--slate);
+  }
+  .scope h2 { font-size: var(--t-body); margin: 0 0 var(--s3); color: var(--ink); font-family: var(--body); letter-spacing: 0; }
+  .scope p { margin: 0 0 var(--s3); max-width: none; }
+  .scope p:last-child { margin-bottom: 0; }
+
+  .glossary { columns: 2; column-gap: var(--s7); font-size: 0.9375rem; }
+  .glossary div { break-inside: avoid; margin-bottom: var(--s4); }
+  .glossary dt { font-weight: 600; color: var(--ink); }
+  .glossary dd { margin: var(--s1) 0 0; color: var(--slate); }
+
+  footer {
+    background: var(--ink); color: #9fb0bf;
+    padding-block: var(--s6); font-size: var(--t-sm);
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); justify-content: space-between; }
+
+  @media (max-width: 700px) {
+    .glossary { columns: 1; }
+    .wrap { width: min(1120px, 100% - var(--s5)); }
+    main { padding-block: var(--s6); }
+    section { margin-bottom: var(--s7); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { background: #fff; }
+    .topbar, footer { background: #fff; color: #000; border-bottom: 1px solid #000; }
+    .cover { background: #fff; color: #000; border-bottom: 2px solid #000; }
+    .cover h1, .cover dd { color: #000; }
+    section { break-inside: avoid; }
+    .module-detail details { break-inside: avoid; }
+    .module-detail details > .body { display: block; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to program guide</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>Meridian Marine Insurance</strong> · People &amp; Culture · Capability</span>
+    <span>Onboarding Program v1.0 · 12 weeks</span>
+  </div>
+</div>
+
+<header class="cover">
+  <div class="wrap">
+    <p class="eyebrow">New hire onboarding program</p>
+    <h1>Learning &amp; Development Consultant</h1>
+    <p class="standfirst">
+      A twelve-week program that takes a new consultant from understanding the business
+      to independently owning a program that moves a measurable business result.
+    </p>
+    <dl>
+      <div>
+        <dt>New consultant</dt>
+        <dd><span class="placeholder">[name]</span></dd>
+      </div>
+      <div>
+        <dt>Start date</dt>
+        <dd><span class="placeholder">[start date]</span></dd>
+      </div>
+      <div>
+        <dt>Manager</dt>
+        <dd>Head of Capability <span class="muted">(or delegate)</span></dd>
+      </div>
+      <div>
+        <dt>Buddy</dt>
+        <dd><span class="placeholder">[experienced consultant]</span></dd>
+      </div>
+      <div>
+        <dt>Program owner</dt>
+        <dd>Head of Capability, People &amp; Culture</dd>
+      </div>
+      <div>
+        <dt>Protected learning time</dt>
+        <dd>2 days/week, weeks 1–8<br>1 day/week, weeks 9–12</dd>
+      </div>
+    </dl>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- 1. why -->
+    <section id="why">
+      <h2>Why this role matters here</h2>
+      <p class="section-note">
+        MMI insures leisure craft — sail boats and yachts, cruisers, runabouts, and jet skis.
+        Policies are issued and claims handled as agent for an underwriting insurer, so every
+        customer-facing employee needs three kinds of knowledge at once.
+      </p>
+      <div class="three-col">
+        <div class="knowledge">
+          <span class="tag">Product</span>
+          <h3>What the wordings cover</h3>
+          <p>What the four policy wordings do — and do not — cover.</p>
+        </div>
+        <div class="knowledge">
+          <span class="tag">Process</span>
+          <h3>How the work flows</h3>
+          <p>Quote, underwrite, renew, claim, repair, settle.</p>
+        </div>
+        <div class="knowledge">
+          <span class="tag">Conduct</span>
+          <h3>What sits behind the conversation</h3>
+          <p>The obligations behind every customer interaction.</p>
+        </div>
+      </div>
+      <blockquote class="purpose">
+        This role exists to lift capability across all three, at scale, without diluting quality.
+        It is the difference between a claims assessor learning from the file in front of them
+        and a claims team learning from every file in the portfolio.
+        <br><br>
+        <strong>Role purpose:</strong> develop and lift employee capability so the business has
+        the right skills for today and tomorrow, through learning solutions delivered across
+        virtual, digital and multi-channel mediums, with measurable return on investment.
+      </blockquote>
+    </section>
+
+    <!-- 2. day one -->
+    <section id="day-one">
+      <h2>Day one</h2>
+      <p class="section-note">
+        Access, equipment, systems, safety and conduct induction, and buddy assignment — all on
+        day one. Times are indicative; your manager confirms them before you start.
+      </p>
+      <div class="dayone">
+        <div class="sched">
+          <h3>Monday schedule</h3>
+          <ul class="timeline">
+            <li>
+              <time datetime="09:00">09:00</time>
+              <span><span class="what">Welcome and program kickoff</span><span class="who">Manager · Head of Capability</span></span>
+            </li>
+            <li>
+              <time datetime="09:30">09:30</time>
+              <span><span class="what">Strategy session: the MMI business model</span><span class="who">Manager</span></span>
+            </li>
+            <li>
+              <time datetime="11:00">11:00</time>
+              <span><span class="what">Safety and conduct induction</span><span class="who">Compliance representative</span></span>
+            </li>
+            <li>
+              <time datetime="12:30">12:30</time>
+              <span><span class="what">Lunch with buddy and team</span><span class="who">Buddy</span></span>
+            </li>
+            <li>
+              <time datetime="13:30">13:30</time>
+              <span><span class="what">Systems and equipment onboarding</span><span class="who">Program lead (L&amp;D operations)</span></span>
+            </li>
+            <li>
+              <time datetime="14:30">14:30</time>
+              <span><span class="what">Access checklist walk-through</span><span class="who">Buddy</span></span>
+            </li>
+            <li>
+              <time datetime="15:15">15:15</time>
+              <span><span class="what">Buddy introduction and first week plan</span><span class="who">Buddy</span></span>
+            </li>
+            <li>
+              <time datetime="16:15">16:15</time>
+              <span><span class="what">First 1:1 with your manager</span><span class="who">Manager</span></span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Have ready by end of day</h3>
+          <p style="font-size:0.9375rem;color:var(--slate);margin-top:0">
+            Your manager will confirm the full access list. The items below are the ones that
+            block week one if they slip.
+          </p>
+          <ul style="font-size:0.9375rem;padding-left:var(--s5);margin:0">
+            <li>LMS administrator role and course-author permissions</li>
+            <li>Authoring tool licence</li>
+            <li>Read-only claims system access (approved level, for shadowing)</li>
+            <li>Shared drive structure for source, masters and published assets</li>
+            <li>Data handling and AI-use policy acknowledged</li>
+          </ul>
+          <div class="callout">
+            <strong>Two learning days are protected</strong>
+            <p>Weeks 1–8 hold two protected learning days per week. They are the schedule, not
+            a nice-to-have — consultants who lose them consistently ship late and skip evaluation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. week one -->
+    <section id="week-one">
+      <h2>Your first week</h2>
+      <p class="section-note">
+        Two activities per day, taken from the Week 1 induction agenda. Week 1 starts M1 and the
+        first half of M2, and puts you in front of the business early.
+      </p>
+      <div class="week">
+        <div>
+          <h3>Monday <span>Day 1</span></h3>
+          <ol>
+            <li><span class="when">Morning</span>Welcome, strategy session, safety and conduct</li>
+            <li><span class="when">Afternoon</span>Systems, access, buddy introduction</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Tuesday <span>Day 2</span></h3>
+          <ol>
+            <li><span class="when">Morning</span>M1: business model and product lines</li>
+            <li><span class="when">Afternoon</span>Shadow customer-service calls</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Wednesday <span>Day 3</span></h3>
+          <ol>
+            <li><span class="when">Morning</span>M2: policies, PDS, excess and sum insured</li>
+            <li><span class="when">Afternoon</span>Shadow a claims conversation</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Thursday <span>Day 4</span></h3>
+          <ol>
+            <li><span class="when">Morning</span>M2: claims lifecycle and repairer network</li>
+            <li><span class="when">Afternoon</span>Meet the Academy leads</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Friday <span>Day 5</span></h3>
+          <ol>
+            <li><span class="when">Morning</span>M2: vessel types and policy structure</li>
+            <li><span class="when">Afternoon</span>Product library walkthrough; week review</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. modules -->
+    <section id="curriculum">
+      <h2>Curriculum map</h2>
+      <p class="section-note">
+        Ten modules, roughly 96 structured hours across twelve weeks, plus on-the-job
+        application. Every module ends with an artefact that goes into your portfolio — not
+        a quiz score. Experienced hires can accelerate M3, M5 and M7 through recognition of
+        prior learning.
+      </p>
+      <div class="table-scroll">
+        <table class="modules">
+          <caption>Module, format, indicative hours and the evidence each produces</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Module</th>
+              <th scope="col">Format</th>
+              <th scope="col" class="hrs">Hours</th>
+              <th scope="col">Evidence produced</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">M1</td><td>Welcome, strategy and the MMI story</td><td>Workshop + self-paced</td><td class="hrs">6</td><td class="evidence">Stakeholder map</td></tr>
+            <tr><td class="num">M2</td><td>Leisure marine insurance essentials</td><td>Blended + shadowing</td><td class="hrs">10</td><td class="evidence">Product knowledge check</td></tr>
+            <tr><td class="num">M3</td><td>The L&amp;D operating model</td><td>Workshop</td><td class="hrs">4</td><td class="evidence">Operating-model one-pager</td></tr>
+            <tr><td class="num">M4</td><td>Performance consulting and needs analysis</td><td>Workshop + live TNA</td><td class="hrs">8</td><td class="evidence">TNA report and learning need</td></tr>
+            <tr><td class="num">M5</td><td>Learning design</td><td>Workshop + studio</td><td class="hrs">12</td><td class="evidence">Design brief and storyboard</td></tr>
+            <tr><td class="num">M6</td><td>Development and production</td><td>Studio + labs</td><td class="hrs">14</td><td class="evidence">Built module and job aid</td></tr>
+            <tr><td class="num">M7</td><td>Delivery and facilitation</td><td>Practice lab</td><td class="hrs">8</td><td class="evidence">Observed delivery</td></tr>
+            <tr><td class="num">M8</td><td>LMS, data integrity and compliance evidence</td><td>Workshop + audit task</td><td class="hrs">6</td><td class="evidence">LMS audit sample</td></tr>
+            <tr><td class="num">M9</td><td>Evaluation, measurement and ROI</td><td>Workshop + analysis</td><td class="hrs">8</td><td class="evidence">Evaluation plan and ROI model</td></tr>
+            <tr><td class="num">M10</td><td>Capstone design sprint</td><td>Self-directed with coaching</td><td class="hrs">20</td><td class="evidence">Capstone portfolio</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td></td><td colspan="2">Indicative total structured hours</td><td class="hrs">96</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <h3>Module detail</h3>
+      <div class="module-detail">
+        <details>
+          <summary><span class="num">M1</span><span>Welcome, strategy and the MMI story</span><span class="hrs">6h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Business model, distribution, the member promise, how the four product lines differ commercially, who the internal customers are (claims, underwriting, customer service, repairer network), and how L&amp;D is funded and prioritised.</p>
+            <p class="artefact"><b>Artefact:</b> stakeholder map with influence/interest and a first-pass engagement plan.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M2</span><span>Leisure marine insurance essentials</span><span class="hrs">10h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Vessel types and what they mean for cover; policy structure (PDS, policy schedule, excess, sum insured); the claims journey from notification to settlement; where learning risk concentrates (coverage interpretation, excess waivers, repair cost decisions). Delivered with a claims SME, not self-paced alone.</p>
+            <p class="artefact"><b>Artefact:</b> pass the scenario-based product knowledge check at 80%.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M3</span><span>The L&amp;D operating model</span><span class="hrs">4h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>How work arrives (business partnering, Academy priorities, compliance-driven training), the Learning Academies and their charters, the SME network, the community of practice, and the intake-to-evaluation lifecycle.</p>
+            <p class="artefact"><b>Artefact:</b> one-page map of how a request becomes a shipped solution.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M4</span><span>Performance consulting and needs analysis</span><span class="hrs">8h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Separating performance problems from learning problems; question sets for stakeholders; task and competency analysis; sampling; writing a learning need that names the audience, the gap, the evidence and the business measure.</p>
+            <p class="artefact"><b>Artefact:</b> TNA report for the live thread, reviewed by the manager.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M5</span><span>Learning design</span><span class="hrs">12h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Objectives that are observable; sequencing and cognitive load; practice design and feedback; scenario and case methods suited to insurance decisions; assessment alignment; accessibility and plain language; design brief format and the review gate.</p>
+            <p class="artefact"><b>Artefact:</b> design brief plus storyboard for a 45-minute module.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M6</span><span>Development and production</span><span class="hrs">14h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Authoring tools, video and audio production basics, microlearning and job aids, template and brand compliance, SME review rounds, version control, QA checklist, and responsible use of generative AI in drafting.</p>
+            <p class="artefact"><b>Artefact:</b> built module, job aid, and completed QA checklist.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M7</span><span>Delivery and facilitation</span><span class="hrs">8h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Virtual and hybrid facilitation, managing airtime, handling subject-matter experts in the room, inclusive facilitation, and reading the room when the audience is sceptical. Two observed practice deliveries with peer feedback.</p>
+            <p class="artefact"><b>Artefact:</b> observed delivery against the facilitation rubric.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M8</span><span>LMS, data integrity and compliance evidence</span><span class="hrs">6h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Course build and enrolment rules, completion and attendance records, evidence retention, reporting for audit, privacy of learner data, and the standard for "audit-ready". Includes a deliberate error-finding exercise on a sample of records.</p>
+            <p class="artefact"><b>Artefact:</b> LMS audit sample with corrections and a short standard operating note.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M9</span><span>Evaluation, measurement and ROI</span><span class="hrs">8h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>Kirkpatrick levels 1–3, Phillips level 4, choosing measures that already exist in the business, survey design that does not waste learners' time, and how to present a credible (not inflated) ROI case.</p>
+            <p class="artefact"><b>Artefact:</b> evaluation plan with baseline, measures, targets and data sources.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="num">M10</span><span>Capstone design sprint</span><span class="hrs">20h</span><span class="chev">▶</span></summary>
+          <div class="body">
+            <p>End-to-end build of a real solution for a real audience, using M5–M9 methods, with three coaching checkpoints and a panel sign-off. See the capstone brief for the current business problem.</p>
+            <p class="artefact"><b>Artefact:</b> capstone portfolio.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. milestones -->
+    <section id="milestones">
+      <h2>The twelve weeks</h2>
+      <p class="section-note">
+        The program runs in three phases. Roughly 70% of learning happens on real work, 20%
+        through coaching and peers, and 10% through formal modules — so classroom hours are
+        deliberately light.
+      </p>
+      <div class="track">
+        <div class="milestone">
+          <div class="marker"><span class="dot"></span><span class="day">30 days</span></div>
+          <p class="phase">Weeks 1–4 · Connect, understand, consult</p>
+          <div class="card">
+            <ul>
+              <li>Product and compliance knowledge check passed at 80% or above.</li>
+              <li>Stakeholder map agreed with your manager.</li>
+              <li>Systems access confirmed: LMS administrator role, authoring licences, shared drives.</li>
+              <li>Live-thread problem statement drafted, accepted, and carried through the TNA.</li>
+            </ul>
+            <p class="gate"><b>Gate 2</b> · Week 4 — learning need and design brief presented to the panel.</p>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="marker"><span class="dot"></span><span class="day">60 days</span></div>
+          <p class="phase">Weeks 5–8 · Design, build, pilot</p>
+          <div class="card">
+            <ul>
+              <li>Design brief signed off by the business owner and Academy lead.</li>
+              <li>Module built, SME-approved, accessibility-checked, and piloted.</li>
+              <li>Pilot evaluation report with at least one change made because of the data.</li>
+              <li>Evaluation measures chosen and baselined where data exists.</li>
+            </ul>
+            <p class="gate"><b>Gate 3</b> · Week 8 — observed pilot delivery and pilot data.</p>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="marker"><span class="dot"></span><span class="day">90 days</span></div>
+          <p class="phase">Weeks 9–12 · Capstone, measure, hand over</p>
+          <div class="card">
+            <ul>
+              <li>Capstone signed off.</li>
+              <li>One program owned and scheduled in the BAU plan.</li>
+              <li>Evaluation report with level 1–3 results and an ROI estimate.</li>
+              <li>Development plan agreed and recorded in the LMS.</li>
+            </ul>
+            <p class="gate"><b>Gate 4</b> · Week 12 — capstone portfolio and evaluation report.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Weeks 1–2 · Connect and understand</h3>
+      <p>Access, equipment, systems, safety and conduct induction, buddy assignment. Days 2–5 cover M1 and the start of M2, and you meet the claims, underwriting and service leads. Week 2: shadow two claims conversations and one new-business quote, finish M2, and sit the product knowledge check.</p>
+
+      <h3>Weeks 3–4 · Consult</h3>
+      <p>M3 and M4. Run at least three stakeholder interviews and one observation session for the TNA, then present the learning need and design brief to the review panel.</p>
+
+      <h3>Weeks 5–8 · Design, build, pilot</h3>
+      <p>M5, M6 and M7. Build the module and job aid, run two SME review rounds and an accessibility check, pilot to a cohort of 8–12 learners, collect level 1 and 2 data, revise, then deliver once more with an observer present.</p>
+
+      <h3>Weeks 9–12 · Capstone, measure, hand over</h3>
+      <p>M8 and M9 in parallel with capstone work. Complete the capstone solution and its evaluation plan and present to the panel. Take ownership of one recurring program in the BAU calendar, and agree a 12-month development plan with your manager, including a community of practice contribution.</p>
+    </section>
+
+    <!-- 6. gates -->
+    <section id="gates">
+      <h2>Assessment and sign-off</h2>
+      <p class="section-note">
+        Assessment is criterion-referenced and evidence-based. There is no curve and no single
+        high-stakes exam — a gate is passed when the artefacts meet the standard, and
+        re-submission within two weeks is allowed once per gate.
+      </p>
+      <div class="table-scroll">
+        <table class="data data--gate">
+          <thead>
+            <tr>
+              <th scope="col">Gate</th>
+              <th scope="col">When</th>
+              <th scope="col">What is assessed</th>
+              <th scope="col">Standard</th>
+              <th scope="col">Who signs off</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Week 2</td><td>Product and compliance knowledge, scenario-based, open book</td><td>80%</td><td>Manager</td></tr>
+            <tr><td>2</td><td>Week 4</td><td>Learning need and design brief</td><td>Panel rubric, 3 of 4 domains at proficient</td><td>Manager, Academy lead, SME</td></tr>
+            <tr><td>3</td><td>Week 8</td><td>Observed pilot delivery and pilot data</td><td>Facilitation rubric, no domain below developing</td><td>Academy lead</td></tr>
+            <tr><td>4</td><td>Week 12</td><td>Capstone portfolio and evaluation report</td><td>All domains proficient; business owner accepts</td><td>Head of Capability</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What goes into the capstone portfolio</h3>
+      <div class="portfolio">
+        <div><span class="n">01</span>Learning need and signed design brief.</div>
+        <div><span class="n">02</span>Design artefacts: storyboard, assessment items, accessibility checklist.</div>
+        <div><span class="n">03</span>Built module plus one job aid.</div>
+        <div><span class="n">04</span>Pilot evaluation: level 1 and 2 data, decisions taken from the data.</div>
+        <div><span class="n">05</span>Evaluation plan with level 3 measures, baseline and target.</div>
+        <div><span class="n">06</span>ROI estimate with stated assumptions and sensitivity.</div>
+        <div><span class="n">07</span>Reflection: what you would do differently and why (max 1 page).</div>
+      </div>
+    </section>
+
+    <!-- 7. support -->
+    <section id="support">
+      <h2>Who supports you</h2>
+      <p class="section-note">Six relationships carry this program. Know who they are in week one — the SME network in particular is named in week 1 so review slots can be booked for the whole quarter.</p>
+      <div class="support">
+        <article>
+          <span class="role">Manager</span>
+          <h3>Head of Capability (or delegate)</h3>
+          <p>Gate sign-offs, workload shaping, and a weekly 30-minute check-in for the first 8 weeks.</p>
+        </article>
+        <article>
+          <span class="role">Buddy</span>
+          <h3>Experienced consultant</h3>
+          <p>Day-to-day questions, file and template orientation, informal feedback. Budget roughly 2 hours per week for 6 weeks.</p>
+        </article>
+        <article>
+          <span class="role">Academy leads</span>
+          <h3>Audience and curriculum context</h3>
+          <p>Context on the audience, existing curricula, and what has already been tried.</p>
+        </article>
+        <article>
+          <span class="role">SME network</span>
+          <h3>Claims, underwriting, customer service</h3>
+          <p>At minimum one SME from each. Named in week 1, each committing to two review sessions.</p>
+        </article>
+        <article>
+          <span class="role">Program lead</span>
+          <h3>L&amp;D operations</h3>
+          <p>Scheduling, LMS enrolment, and evaluation data.</p>
+        </article>
+        <article>
+          <span class="role">Compliance</span>
+          <h3>Regulatory representative</h3>
+          <p>One session on regulatory training obligations and evidence retention.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. access -->
+    <section id="access">
+      <h2>Day-one access checklist</h2>
+      <p class="section-note">Work through this with your buddy on day one. Anything still outstanding at the end of day one goes on your manager's list for day two.</p>
+      <ul class="checks">
+        <li><label><input type="checkbox"><span>Email, calendar, collaboration workspace, and distribution lists.</span></label></li>
+        <li><label><input type="checkbox"><span>LMS administrator role and course-author permissions.</span></label></li>
+        <li><label><input type="checkbox"><span>Authoring tool licence and video/audio capture kit or loan agreement.</span></label></li>
+        <li><label><input type="checkbox"><span>Shared drive structure for source files, masters and published assets.</span></label></li>
+        <li><label><input type="checkbox"><span>Access to the product knowledge library: PDS, policy schedules, product pages.</span></label></li>
+        <li><label><input type="checkbox"><span>Read-only access to the claims system sufficient for shadowing (approved level).</span></label></li>
+        <li><label><input type="checkbox"><span>Brand, accessibility and plain-language guides.</span></label></li>
+        <li><label><input type="checkbox"><span>Data handling and AI-use policy acknowledged.</span></label></li>
+      </ul>
+    </section>
+
+    <!-- 9. competency -->
+    <section id="competency">
+      <h2>What the role requires, and how you'll evidence it</h2>
+      <p class="section-note">Your position description requirements, mapped to the evidence this program produces.</p>
+      <div class="table-scroll">
+        <table class="data data--prose">
+          <thead>
+            <tr><th scope="col">Position description requirement</th><th scope="col">Program evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Apply contemporary learning principles and techniques to develop and deliver solutions through virtual, digital and multi-channel mediums</td><td>M5, M6, M7; built module; observed delivery; pilot</td></tr>
+            <tr><td>Consult with stakeholders and subject-matter experts to assess learning effectiveness, demonstrate ROI, ensure best-in-class delivery across BAU and project work</td><td>M4 live TNA; Gate 2 panel; M9 evaluation report; capstone</td></tr>
+            <tr><td>Collaborate with Learning Academies and the broader learning ecosystem to keep solutions current, drive scale and build a community of practice</td><td>M3; Academy onboarding; one community-of-practice contribution by week 12</td></tr>
+            <tr><td>Maintain data integrity through accurate record keeping in LMS and contribute to a strong learning and risk culture aligned to legislative and regulatory obligations</td><td>M8; LMS audit sample; compliance evidence standard</td></tr>
+            <tr><td>Partner and collaborate effectively with senior stakeholders; influence outcomes at all levels</td><td>Stakeholder map; Gate 2 and Gate 4 presentations; manager feedback</td></tr>
+            <tr><td>Adaptability, complex information, insight generation, option evaluation</td><td>Live thread with ambiguous brief; capstone trade-off decisions</td></tr>
+            <tr><td>Passion for emerging technologies, including in a rapidly evolving digital landscape</td><td>AI-assisted development lab in M6, inside MMI data and review rules</td></tr>
+            <tr><td>Relevant tertiary and/or learning qualifications with extensive solution development experience</td><td>Verified at hire; prior experience mapped through recognition of prior learning against M5–M9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. you're set when -->
+    <section id="set-when">
+      <h2>You're set when…</h2>
+      <p class="section-note">Tick each one when it is true. All five by the end of week four.</p>
+      <ul class="checks">
+        <li><label><input type="checkbox"><span>You have passed the product and compliance knowledge check at 80% or above.</span></label></li>
+        <li><label><input type="checkbox"><span>Your stakeholder map is agreed with your manager.</span></label></li>
+        <li><label><input type="checkbox"><span>Your systems access is confirmed: LMS administrator role, authoring licences, shared drives.</span></label></li>
+        <li><label><input type="checkbox"><span>Your live-thread problem statement is drafted, accepted, and carried through the TNA.</span></label></li>
+        <li><label><input type="checkbox"><span>You have presented your learning need and design brief at Gate 2.</span></label></li>
+      </ul>
+    </section>
+
+    <!-- 11. vocabulary -->
+    <section id="vocabulary">
+      <h2>The vocabulary you'll hear in week one</h2>
+      <p class="section-note">Enough to follow a claims conversation from the first day. Coverage limits quoted anywhere must be checked against the current PDS and the customer's policy schedule before use.</p>
+      <dl class="glossary">
+        <div><dt>PDS / Policy Document</dt><dd>The contract terms. The authority for any coverage decision; product web pages are summaries.</dd></div>
+        <div><dt>Sum insured</dt><dd>The maximum amount payable under the policy for the insured property.</dd></div>
+        <div><dt>Excess</dt><dd>The amount the customer contributes to a claim. May be waived in defined circumstances, for example a not-at-fault collision.</dd></div>
+        <div><dt>Nil pen excess</dt><dd>No excess applies when a vessel is damaged or stolen at its nominated berth, pen, jetty or pontoon (sail &amp; yacht and cruiser covers).</dd></div>
+        <div><dt>Agreed value vs market value</dt><dd>A fixed insured amount versus the vessel's value at the time of loss. Changes how total losses are settled.</dd></div>
+        <div><dt>ATR (approval to repair)</dt><dd>Authorisation for repair work, and a key control point for cost and leakage.</dd></div>
+        <div><dt>Leakage</dt><dd>Claim cost that should not have been paid, or was paid above a fair and reasonable amount.</dd></div>
+        <div><dt>Total loss</dt><dd>A vessel written off rather than repaired, either economically or because it is unrecoverable.</dd></div>
+        <div><dt>Salvage</dt><dd>Recovering the vessel or moving it to safety after a covered event.</dd></div>
+        <div><dt>Lay-up period</dt><dd>A period when the vessel is not in use, with conditions on storage and cover.</dd></div>
+        <div><dt>Cooling-off period</dt><dd>14 days from issue or renewal in which the policy can be cancelled for a full refund, if no claim has been made.</dd></div>
+        <div><dt>No Claim Bonus</dt><dd>A premium discount, up to 25% in the imported product material, based on claims history.</dd></div>
+      </dl>
+    </section>
+
+    <hr class="rule">
+
+    <div class="scope">
+      <h2>Scope, sources and assumptions</h2>
+      <p><strong>MMI is a fictitious company</strong> created for this design exercise. Role requirements are derived from the Learning &amp; Development Consultant position description; product and regulatory detail is drawn from the four imported boat-insurance product pages (sail &amp; yacht, cruiser, runabout, jet ski).</p>
+      <p>Items not present in those sources — named systems, dollar targets, timings, named roles, the capstone scenario — are design proposals to be validated locally. The Day 1 clock times, the named Learning Academies, the LMS name and any dollar figures are not statements about any real insurer.</p>
+      <p>The current capstone business problem: file reviews show inconsistent decisions on excess waivers where a customer was not at fault in a collision. The deliverable is a 45-minute blended module, one job aid, a five-item scenario knowledge check, and an evaluation plan measuring decision quality from file review data at 60 days.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Meridian Marine Insurance Pty Ltd · Capability, People &amp; Culture</span>
+    <span>Onboarding Program v1.0 · Review every six months with the previous two cohorts' data</span>
+  </div>
+</footer>
+
+</body>
+</html>
